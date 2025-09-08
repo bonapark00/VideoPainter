@@ -161,8 +161,8 @@ git clone https://huggingface.co/datasets/TencentARC/VPBench
 mv VPBench data
 cd data
 unzip pexels.zip
-unzip videovo.zip
-unzip davis.zip
+unzip videovo.zip 
+unzip davis.zip # 안함
 unzip video_inpainting.zip
 ```
 
@@ -174,10 +174,15 @@ mv VPBench data
 
 # 1. unzip the masks in VPData
 python data_utils/unzip_folder.py --source_dir ./data/videovo_masks --target_dir ./data/video_inpainting/videovo
+
+python data_utils/unzip_folder.py --source_dir /ssd_data1/users/jypark/data/VPData/videovo_masks --target_dir /ssd_data1/users/jypark/data/VPData/video_inpainting/videovo
+
 python data_utils/unzip_folder.py --source_dir ./data/pexels_masks --target_dir ./data/video_inpainting/pexels
+python data_utils/unzip_folder.py --source_dir /ssd_data1/users/jypark/data/VPData/pexels_masks --target_dir /ssd_data1/users/jypark/data/VPData/video_inpainting/pexels
 
 # 2. unzip the raw videos in Videovo subset in VPData
 python data_utils/unzip_folder.py --source_dir ./data/videovo_raw_videos --target_dir ./data/videovo/raw_video
+python data_utils/unzip_folder.py --source_dir  /ssd_data1/users/jypark/data/VPData/videovo_raw_videos --target_dir  /ssd_data1/users/jypark/data/VPData/videovo/raw_video
 ```
 
 Noted: *Due to the space limit, you need to run the following script to download the raw videos of the Pexels subset in VPData. The format should be consistent with VPData/VPBench above (After download the VPData/VPBench, the script will automatically place the raw videos of VPData into the corresponding dataset directories that have been created by VPBench).*
@@ -200,7 +205,7 @@ Checkpoints of VideoPainter can be downloaded from [here](https://huggingface.co
 
 You can download the checkpoints, and put the checkpoints to the `ckpt` folder by:
 ```
-git lfs install
+git lfs install;
 git clone https://huggingface.co/TencentARC/VideoPainter
 mv VideoPainter ckpt
 ```

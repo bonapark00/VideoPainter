@@ -24,4 +24,7 @@ flagged
 app/result
 *tmp_gradio*
 
+infer/edit_fps8_dilate_48_gpt-4o
+nohup_logs/
+*.so
 !./app/assets/**
