@@ -20,7 +20,7 @@ ckpt
 data
 cache
 flagged
-.gradio
+.gradios
 app/result
 *tmp_gradio*
 
@@ -28,3 +28,4 @@ infer/edit_fps8_dilate_48_gpt-4o
 nohup_logs/
 *.so
 !./app/assets/**
+app/sam2/_C.so
