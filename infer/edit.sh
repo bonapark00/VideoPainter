@@ -1,33 +1,43 @@
 export CUDA_VISIBLE_DEVICES=1
 
-model_path="../ckpt/CogVideoX-5b-I2V"
+data_path="/ssd_data1/users/jypark/data/VideoPainter_download"
+
+model_path="$data_path/ckpt/CogVideoX-5b-I2V"
 num_inference_steps=50
 guidance_scale=6.0
 num_videos_per_prompt=1
 dtype="bfloat16"
 
 inpainting_branches=(
-    ../ckpt/VideoPainter/checkpoints/branch
+    $data_path/ckpt/VideoPainter/checkpoints/branch
 )
 
-id_adapter_resample_learnable_path=../ckpt/VideoPainterID/checkpoints
+id_adapter_resample_learnable_path=$data_path/ckpt/VideoPainterID/checkpoints
 
-lora_rank=256
+# lora_rank=256
+lora_rank=64 # Bona changed
 
-inpainting_sample_ids=(79)
+# inpainting_sample_ids=(79)
+inpainting_sample_ids=(541)
 video_editing_instructions=(
-    "Change the lamp into a small tree."
+    # "Change the lamp into a small tree."
+    # "Add two rings to left woman's finger"
+    # "Add flying butterflies"
+    # "Add flapping wings"
+    "Wear Monkey sunglasses with rainbow color"
 )
 
 inpainting_frames=49
 down_sample_fps=8
-image_or_video_path="../data/videovo/raw_video"
-inpainting_mask_meta="../data/pexels_videovo_test_dataset.csv"
+image_or_video_path="$data_path/data/videovo/raw_video"
+inpainting_mask_meta="$data_path/data/pexels_videovo_test_dataset.csv"
 prev_clip_weight=0.0
 
-img_inpainting_model="../ckpt/flux_inp"
+# img_inpainting_model="$data_path/ckpt/flux_inp"
+img_inpainting_model="/ssd_data1/users/jypark/data/VideoPainter_download/ckpt/flux_inp"
 
 llm_model="gpt-4o"
+# llm_model="None"
 
 dilate_size=48
 
