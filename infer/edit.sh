@@ -30,7 +30,7 @@ video_editing_instructions=(
     "Turn tulip into a blue rose"
 )
 
-inpainting_frames=49
+inpainting_frames=49 # 편집할 비디오를 이 프레임 수로 제한: video[:frames], masked_video[:frames], binary_masks[:frames]
 down_sample_fps=8
 image_or_video_path="$data_path/data/videovo/raw_video"
 inpainting_mask_meta="$data_path/data/pexels_videovo_test_dataset.csv"
@@ -42,7 +42,7 @@ img_inpainting_model="/ssd_data1/users/jypark/data/VideoPainter_download/ckpt/fl
 llm_model="gpt-4o"
 # llm_model="None"
 
-dilate_size=48
+dilate_size=48 # 인페인팅 마스크를 확장(dilate)하여 더 넓은 영역을 처리하도록 함
 
 output_base_path="./edit_fps${down_sample_fps}_dilate_${dilate_size}"
 
