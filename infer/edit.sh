@@ -1,3 +1,5 @@
+## zsh로 실행하지말고 bash edit.sh 해야함. 
+
 export CUDA_VISIBLE_DEVICES=1
 
 data_path="/ssd_data1/users/jypark/data/VideoPainter_download"
