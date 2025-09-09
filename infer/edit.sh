@@ -18,13 +18,14 @@ id_adapter_resample_learnable_path=$data_path/ckpt/VideoPainterID/checkpoints
 lora_rank=64 # Bona changed
 
 # inpainting_sample_ids=(79)
-inpainting_sample_ids=(541)
+# inpainting_sample_ids=(541) # MONKEY
+inpainting_sample_ids=(247) # tulip
 video_editing_instructions=(
     # "Change the lamp into a small tree."
     # "Add two rings to left woman's finger"
     # "Add flying butterflies"
     # "Add flapping wings"
-    "Wear Monkey sunglasses with rainbow color"
+    "Turn tulip into a blue rose"
 )
 
 inpainting_frames=49

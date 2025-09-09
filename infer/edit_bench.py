@@ -104,6 +104,10 @@ def read_video_with_mask(video_path, masks, mask_id, skip_frames_start=0, skip_f
     for frame, frame_mask in zip(video, mask):
         frame_array = np.array(frame)
         
+        # Resize frame to match mask resolution
+        if frame_array.shape[:2] != frame_mask.shape[:2]:
+            frame_array = cv2.resize(frame_array, (frame_mask.shape[1], frame_mask.shape[0]))
+        
         black_frame = np.zeros_like(frame_array)
         
         binary_mask = (frame_mask == mask_id)
@@ -429,6 +433,11 @@ def generate_video(
 
             image_array = np.array(image)
             mask_array = np.array(mask)
+            
+            # Resize image to match mask resolution if needed
+            if image_array.shape[:2] != mask_array.shape[:2]:
+                image_array = cv2.resize(image_array, (mask_array.shape[1], mask_array.shape[0]))
+            
             foreground_mask = (mask_array == 255)
             masked_image = np.where(foreground_mask, image_array, 0)
             masked_image = Image.fromarray(masked_image.astype(np.uint8))

@@ -29,3 +29,4 @@ nohup_logs/
 *.so
 !./app/assets/**
 app/sam2/_C.so
+infer/edit_direct_fps8_dilate_48_gpt-4o
