@@ -20,8 +20,10 @@ id_adapter_resample_learnable_path=$data_path/ckpt/VideoPainterID/checkpoints
 lora_rank=64 # Bona changed
 
 # Direct path specification - modify these paths according to your data
-direct_video_path="/working/style-transfer/VideoPainter/app/tmp_gradio/mask_extraction/original.mp4"
-direct_mask_path="/working/style-transfer/VideoPainter/app/tmp_gradio/mask_extraction/all_masks_cap.npz"
+# direct_video_path="/working/style-transfer/VideoPainter/app/tmp_gradio/mask_extraction/original.mp4"
+direct_video_path="/working/style-transfer/VideoPainter/data/coffee_martini/original.mp4"
+# direct_mask_path="/working/style-transfer/VideoPainter/app/tmp_gradio/mask_extraction/all_masks_cap.npz"
+direct_mask_path="/working/style-transfer/VideoPainter/data/coffee_martini/output_video_mask_all_masks.npz"
 direct_caption="A guy with a blue cap and a blue t-shirt is holding a coffee martini and pouring it into a glass."
 direct_fps=8  # 마스크가 8fps로 생성되었으므로
 direct_mask_id=1
@@ -32,7 +34,7 @@ video_editing_instructions=(
     "Change the cap into a cowboy hat"
 )
 
-inpainting_frames=28  # 마스크 프레임 수에 맞춤 (28프레임)
+inpainting_frames=10  # 마스크 프레임 수에 맞춤 (28프레임)
 down_sample_fps=8  # 마스크 fps와 동일하게
 prev_clip_weight=0.0
 
