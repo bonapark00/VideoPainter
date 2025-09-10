@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 import os
+import argparse
 from pathlib import Path
 
 def convert_mask_video_to_npz(video_path, output_path=None, mask_threshold=128):
@@ -118,17 +119,37 @@ def batch_convert_mask_videos(input_dir, output_dir=None, mask_threshold=128):
             print(f"오류 발생: {video_file.name} - {e}")
 
 if __name__ == "__main__":
-    # 예시 사용법
+    parser = argparse.ArgumentParser(description="마스크 비디오를 npz 파일로 변환")
+    parser.add_argument("--video_path", type=str, required=True, help="입력 마스크 비디오 경로")
+    parser.add_argument("--output_path", type=str, default=None, help="출력 npz 파일 경로 (선택사항)")
+    parser.add_argument("--mask_threshold", type=int, default=128, help="마스크 이진화 임계값 (0-255, 기본값: 128)")
+    parser.add_argument("--batch_mode", action="store_true", help="일괄 변환 모드 (디렉토리 내 모든 mp4 파일 처리)")
     
-    # 1. 단일 파일 변환
-    video_path = "/working/style-transfer/VACE/preprocess/0801/output_video_mask.mp4"
+    args = parser.parse_args()
     
-    if os.path.exists(video_path):
+    if args.batch_mode:
+        # 일괄 변환 모드
+        print("=== 일괄 변환 모드 ===")
+        batch_convert_mask_videos(
+            input_dir=args.video_path,
+            output_dir=args.output_path,
+            mask_threshold=args.mask_threshold
+        )
+    else:
+        # 단일 파일 변환 모드
         print("=== 단일 파일 변환 ===")
-        convert_mask_video_to_npz(video_path)
-    
-    # 2. 일괄 변환 (선택사항)
-    # input_directory = "/working/style-transfer/VACE/preprocess/0801/"
-    # batch_convert_mask_videos(input_directory)
-    
-    print("\n변환 완료!")
+        
+        if not os.path.exists(args.video_path):
+            print(f"오류: 비디오 파일을 찾을 수 없습니다: {args.video_path}")
+            exit(1)
+        
+        try:
+            output_path = convert_mask_video_to_npz(
+                video_path=args.video_path,
+                output_path=args.output_path,
+                mask_threshold=args.mask_threshold
+            )
+            print(f"\n변환 완료! 출력 파일: {output_path}")
+        except Exception as e:
+            print(f"오류 발생: {e}")
+            exit(1)
