@@ -30,3 +30,4 @@ nohup_logs/
 !./app/assets/**
 app/sam2/_C.so
 infer/edit_*
+open-ai-key
