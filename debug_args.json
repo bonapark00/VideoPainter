@@ -1,0 +1,34 @@
+{
+  "prompt": "A person in a cap and apron is pouring a cocktail from a shaker into a martini glass at a home bar",
+  "model_path": "/ssd_data1/users/jypark/data/VideoPainter_download/ckpt/CogVideoX-5b-I2V",
+  "inpainting_branch": "/ssd_data1/users/jypark/data/VideoPainter_download/ckpt/VideoPainter/checkpoints/branch",
+  "output_path": "../../../output/coffee_martini/cap_fps8_dilate10_gpt-4o/coffee_martini_cam01_49_Change the cap into a cowboy hat with a brown leather strap.mp4",
+  "num_inference_steps": 50,
+  "guidance_scale": 6.0,
+  "num_videos_per_prompt": 1,
+  "dtype": "bfloat16",
+  "generate_type": "i2v_inpainting",
+  "inpainting_frames": 49,
+  "first_frame_gt": true,
+  "replace_gt": true,
+  "mask_add": true,
+  "down_sample_fps": 8,
+  "prev_clip_weight": 0.0,
+  "img_inpainting_model": "/ssd_data1/users/jypark/data/VideoPainter_download/ckpt/flux_inp",
+  "video_editing_instruction": "Change the cap into a cowboy hat with a brown leather strap",
+  "llm_model": "gpt-4o",
+  "dilate_size": 10,
+  "lora_rank": 64,
+  "direct_video_path": "/working/style-transfer/VideoPainter/data/coffee_martini/cam01/coffee_martini_cam01.mp4",
+  "direct_mask_path": "/working/style-transfer/VideoPainter/data/coffee_martini/cam01/mask_coffee_martini_cam01_cap.npz",
+  "direct_caption": "A person in a cap and apron is pouring a cocktail from a shaker into a martini glass at a home bar",
+  "direct_fps": 30,
+  "direct_mask_id": 1,
+  "direct_start_frame": 0,
+  "direct_end_frame": -1
+}
+
+
+
+
+

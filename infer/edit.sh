@@ -55,7 +55,7 @@ if [ ! -d "$output_base_path" ]; then
 fi
 
 for inpainting_branch in "${inpainting_branches[@]}"; do
-    for ((i=0; i<${#inpainting_sample_ids[@]}; i++)); do
+    for ((i=0; i<${#inpainting_sample_ids[@]}; i++)); do ## inpainting_sample_ids: CSV 파일의 row index
         inpainting_sample_id="${inpainting_sample_ids[i]}"
         video_editing_instruction="${video_editing_instructions[i]}"
         

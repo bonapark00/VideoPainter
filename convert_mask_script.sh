@@ -1,17 +1,25 @@
 #!/bin/bash
 
 # 마스크 비디오를 npz로 변환하는 스크립트
+# 사용법: ./convert_mask_script.sh <scene> <camnum> <object>
+# 예시: ./convert_mask_script.sh cook_spinach cam00 cook_spinach_cam00
 
 # ===== 설정 부분 =====
-# 마스크 비디오 경로 (여기를 수정하세요)
+# 명령행 인수 확인
+if [ $# -ne 3 ]; then
+    echo "사용법: $0 <scene> <camnum> <object>"
+    echo "예시: $0 cook_spinach cam00 cook_spinach_cam00"
+    exit 1
+fi
 
-scene="bear"
-object="bear_720x480"
+scene="$1"
+camnum="$2"
+object="$3"
 
-MASK_VIDEO_PATH="/working/style-transfer/VideoPainter/data/${scene}/mask_${object}.mp4"
+MASK_VIDEO_PATH="/working/style-transfer/VideoPainter/data/${scene}/${camnum}/$mask_${scene}_${camnum}_${object}.mp4"
 
 # 출력 npz 파일 경로 (선택사항 - 비워두면 자동 생성)
-OUTPUT_NPZ_PATH="/working/style-transfer/VideoPainter/data/${scene}/all_masks_${object}.npz"
+OUTPUT_NPZ_PATH="/working/style-transfer/VideoPainter/data/${scene}/${camnum}/masks_${scene}_${camnum}_${object}.npz"
 
 # 마스크 이진화 임계값 (0-255, 기본값: 128)
 MASK_THRESHOLD=128

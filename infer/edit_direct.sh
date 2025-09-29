@@ -1,6 +1,6 @@
 #!/bin/bash
 
-export CUDA_VISIBLE_DEVICES=2
+export CUDA_VISIBLE_DEVICES=3
 
 data_path="/ssd_data1/users/jypark/data/VideoPainter_download"
 
@@ -21,11 +21,19 @@ lora_rank=64 # Bona changed
 
 # Direct path specification - modify these paths according to your data
 # direct_video_path="/working/style-transfer/VideoPainter/app/tmp_gradio/mask_extraction/original.mp4"
-direct_video_path="/working/style-transfer/VideoPainter/data/coffee_martini/original_720x480.mp4"
-# direct_mask_path="/working/style-transfer/VideoPainter/data/coffee_martini/output_video_mask_all_masks.npz"
-direct_mask_path="/working/style-transfer/VideoPainter/data/coffee_martini/all_masks_cap_720x480.npz"
+# direct_video_path="/working/style-transfer/VideoPainter/data/coffee_martini/original_720x480.mp4"
+# direct_video_path="/ssd_data1/users/jypark/data/VideoPainter_download/data/pexels/pexels/raw_video/000000207/000000207786_8632822.mp4"
+direct_video_path="/working/style-transfer/VideoPainter/data/mochi/mochi_vertical.mp4"
 
-direct_caption="A person wearing a denim cap is carefully pouring an amber-colored cocktail from a silver shaker into a clear martini glass with a reddish-brown stem. The scene takes place on a clean white countertop in a well-lit kitchen, with various cocktail-making tools and ingredients arranged around them, including yellow lemons in a wooden bowl, a manual citrus juicer, and an array of liquor bottles including Absolut Vodka and Kahlua. The background features a large window with horizontal blinds partially drawn, revealing a view of a residential building, while decorative shelves display books, along with ceramic jars and a framed picture of a brown lop-eared animal. The warm natural lighting from the window creates a cozy, professional atmosphere as the person focuses intently on the precise art of cocktail preparation, with their dark blue shirt sleeves rolled up."
+
+# direct_mask_path="/working/style-transfer/VideoPainter/data/coffee_martini/output_video_mask_all_masks.npz"
+# direct_mask_path="/working/style-transfer/VideoPainter/data/coffee_martini/all_masks_cap_720x480.npz"
+# direct_mask_path="/ssd_data1/users/jypark/data/VideoPainter_download/data/video_inpainting/pexels/000000207786_8632822/all_masks.npz"
+direct_mask_path="/working/style-transfer/VideoPainter/data/mochi/all_masks_mochi_700x950.npz"
+
+
+# direct_caption="A person wearing a denim cap is carefully pouring an amber-colored cocktail from a silver shaker into a clear martini glass with a reddish-brown stem. The scene takes place on a clean white countertop in a well-lit kitchen, with various cocktail-making tools and ingredients arranged around them, including yellow lemons in a wooden bowl, a manual citrus juicer, and an array of liquor bottles including Absolut Vodka and Kahlua. The background features a large window with horizontal blinds partially drawn, revealing a view of a residential building, while decorative shelves display books, along with ceramic jars and a framed picture of a brown lop-eared animal. The warm natural lighting from the window creates a cozy, professional atmosphere as the person focuses intently on the precise art of cocktail preparation, with their dark blue shirt sleeves rolled up."
+direct_caption="A fluffy Ragdoll-like cat with blue eyes, brown ears and face markings, white chest and paws, sitting on a couch and looking up."
 
 direct_fps=8  # 마스크가 8fps로 생성되었으므로
 direct_mask_id=1
@@ -34,10 +42,12 @@ direct_end_frame=-1  # -1 means end of video
 
 video_editing_instructions=(
     # "Change color of the guy's shirt into a brown leather jacket"
-    "Change the blue cap into a cowboy hat with a brown leather strap"
+    # "Change the blue cap into a cowboy hat with a brown leather strap"
+    # "Turn tulip into a blue rose"
+    "Add a red ribbon to the cat's neck"
 )
 
-inpainting_frames=20  # 마스크 프레임 수에 맞춤 (28프레임)
+inpainting_frames=49  # 마스크 프레임 수에 맞춤 (28프레임) orig: 49
 down_sample_fps=8  # 마스크 fps와 동일하게
 prev_clip_weight=0.0
 
